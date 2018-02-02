@@ -6,7 +6,7 @@
 <h1>Ubuntu 下的安装可以看看<a href="https://github.com/ACBingo/ss-panel-v3-mod/wiki/ubuntu%E5%AE%89%E8%A3%85%E5%AE%9E%E4%BE%8B">这个</a> ，感谢 @ACBingo</h1>
 
 
-<h1>后端推荐使用 <a href="https://github.com/glzjin/shadowsocks/wiki/%E8%AF%B4%E6%98%8E%E4%BB%A5%E5%8F%8A%E5%AE%89%E8%A3%85%E6%96%B9%E6%B3%95">https://github.com/glzjin/shadowsocks/wiki/%E8%AF%B4%E6%98%8E%E4%BB%A5%E5%8F%8A%E5%AE%89%E8%A3%85%E6%96%B9%E6%B3%95</a></h1>
+<h1>后端推荐使用 <a href="https://github.com/chenmin1992/shadowsocks">https://github.com/chenmin1992/shadowsocks</a></h1>
 
 <h2>安装</h2>
 下面我来写一写详细的安装教程，供大家参考。
@@ -16,12 +16,12 @@
 演示环境：CentOS 6 X64
 
 1.首先通过 SSH 连接到远程服务器，安装 lnmp 一键包。
-<pre>wget http://soft.vpser.net/lnmp/lnmp1.2-full.tar.gz
-tar xvzf lnmp1.2-full.tar.gz
-cd lnmp1.2-full
-./install.sh
+<pre>wget http://soft.vpser.net/lnmp/lnmp1.4.tar.gz
+tar xf lnmp1.4.tar.gz
+cd lnmp1.4
+./install.sh lnmp
 </pre>
-2.请根据你的需求选择好安装组件，推荐如下。
+2.请根据你的需求选择好安装组件，推荐如下，建议PHP安装最高版本。
 
 <img src="https://www.zhaojin97.cn/wp-content/uploads/2016/03/484ddc2cabe41980be91f6f1a3805d162016032504561139316.png" alt="https://www.zhaojin97.cn/wp-content/uploads/2016/03/484ddc2cabe41980be91f6f1a3805d162016032504561139316.png" />
 
@@ -59,9 +59,9 @@ root /home/wwwroot/ss.panel/public;
 然后就是下载程序代码。
 <pre>cd /home/wwwroot/ss.panel
 yum install git -y
-git clone https://github.com/glzjin/ss-panel-v3-mod.git tmp -b new_master && mv tmp/.git . && rm -rf tmp && git reset --hard
+git clone https://github.com/chenmin1992/ss-panel-v3-mod.git tmp -b new_master && mv tmp/.git . && rm -rf tmp && git reset --hard
 chown -R root:root *
-chmod -R 777 *
+chmod -R 755 *
 chown -R www:www storage
 </pre>
 修改完了之后，到网站目录下进行一些修改。
@@ -74,7 +74,7 @@ chown -R www:www storage
 <pre>chattr +i .user.ini
 </pre>
 OK，重启一下 nginx
-<pre>service nginx restart
+<pre>lnmp nginx restart
 </pre>
 好，这个暂时到这里，我们待会再回来进行配置。
 
@@ -150,7 +150,7 @@ php composer.phar install
 
 cp config/.config.php.example config/.config.php
 
-nano config/.config.php
+vi config/.config.php
 </pre>
 进行相应的配置
 
